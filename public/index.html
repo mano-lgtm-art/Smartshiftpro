@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartShift Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-orb orb-a"></div>
+    <div class="background-orb orb-b"></div>
+
+    <main class="page-shell">
+        <section id="auth-view" class="auth-layout">
+            <div class="auth-card panel">
+                <div class="panel-header">
+                    <span class="eyebrow">SmartShift Pro</span>
+                    <h2>Welcome</h2>
+                </div>
+                <div class="auth-tabs">
+                    <button id="tab-login" class="auth-tab active" type="button">Log In</button>
+                    <button id="tab-signup" class="auth-tab" type="button">Sign Up</button>
+                </div>
+
+                <form id="login-form" class="stack-form">
+                    <label>
+                        <span>Role</span>
+                        <select id="login-role" required>
+                            <option value="employee">Employee</option>
+                            <option value="supervisor">Supervisor</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Username</span>
+                        <input type="text" id="login-username" placeholder="Enter username" required>
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <input type="password" id="login-password" placeholder="Enter password" required>
+                    </label>
+                    <button type="submit" class="primary-btn">Login</button>
+                </form>
+
+                <form id="signup-form" class="stack-form hidden">
+                    <label>
+                        <span>Role</span>
+                        <select id="signup-role" required>
+                            <option value="employee">Employee</option>
+                            <option value="supervisor">Supervisor</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Username</span>
+                        <input type="text" id="signup-username" placeholder="Choose username" required>
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <input type="password" id="signup-password" placeholder="Choose password" required>
+                    </label>
+                    <button type="submit" class="primary-btn">Sign Up</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="app-view" class="app-shell hidden">
+            <aside class="sidebar">
+                <div>
+                    <div class="brand-block">
+                        <span class="brand-mark">SP</span>
+                        <div>
+                            <h2>SmartShift Pro</h2>
+                            <p>Intelligent Scheduling Suite</p>
+                        </div>
+                    </div>
+
+                    <nav class="nav-links">
+                        <button class="nav-link active" data-section="dashboard">Dashboard</button>
+                        <button class="nav-link supervisor-only" data-section="employees">Employees</button>
+                        <button class="nav-link" data-section="schedule">Schedule</button>
+                        <button class="nav-link" data-section="leave">Leave</button>
+                        <button class="nav-link employee-only" data-section="swap">Swap</button>
+                    </nav>
+                </div>
+
+                <div class="sidebar-footer">
+                    <div class="user-summary">
+                        <p id="user-name">Signed out</p>
+                        <span id="user-role">Role</span>
+                    </div>
+                    <button id="logout-btn" class="ghost-btn">Logout</button>
+                </div>
+            </aside>
+
+            <section class="content-area">
+                <header class="topbar panel">
+                    <div>
+                        <span class="eyebrow" id="section-eyebrow">Operations Snapshot</span>
+                        <h1 id="section-title">Dashboard</h1>
+                    </div>
+                    <div class="topbar-actions">
+                        <span class="live-pill">Live updates enabled</span>
+                        <div id="toast-anchor"></div>
+                    </div>
+                </header>
+
+                <section id="dashboard-section" class="section-view active"></section>
+                <section id="employees-section" class="section-view"></section>
+                <section id="schedule-section" class="section-view"></section>
+                <section id="leave-section" class="section-view"></section>
+                <section id="swap-section" class="section-view"></section>
+            </section>
+        </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
